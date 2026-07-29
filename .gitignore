@@ -1,59 +1,141 @@
-### Node
+# ==========================================
+# Comprehensive Gitignore Configuration
+# Covers: adminDash (Vite/React), backend (Node/Prisma), frontend (Expo/React Native)
+# ==========================================
+
+# ------------------------------------------
+# Environment & Secret Files
+# ------------------------------------------
+.env
+.env.*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+!.env.template
+
+# Keys, Certificates & Keystores
+*.pem
+*.key
+*.crt
+*.p8
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+
+# ------------------------------------------
+# Dependencies & Package Managers
+# ------------------------------------------
 node_modules/
+.pnpm-store/
+.yarn/
+.yarn-cache/
+
+# Debug Logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-### Build outputs
+# ------------------------------------------
+# Build & Output Directories
+# ------------------------------------------
 dist/
+dist-ssr/
 build/
-web-build/
-/.turbo/
-/.parcel-cache/
-
-### TypeScript
+out/
+bin/
+obj/
 *.tsbuildinfo
 
-### Vite / Next / Create React App
-.vite/
-.next/
-
-### Expo
+# ------------------------------------------
+# Frontend (Expo & React Native)
+# ------------------------------------------
 .expo/
-.expo-shared/
+web-build/
+expo-env.d.ts
+.metro-health-check*
 
-### Env files
-.env
-.env.*
+# Mobile Binaries & Build Artifacts
+*.apk
+*.aab
+*.ipa
+*.xcarchive
 
-### Logs
-logs/
-*.log
-npm-debug.log*
+# ------------------------------------------
+# Backend & Database
+# ------------------------------------------
+*.sqlite
+*.sqlite-journal
+*.db
+*.db-journal
+dev.db
 
-### Coverage
+# ------------------------------------------
+# Testing & Code Coverage
+# ------------------------------------------
 coverage/
 .nyc_output/
+.jest/
+junit.xml
+*.lcov
 
-### OS files
-.DS_Store
-Thumbs.db
-desktop.ini
+# ------------------------------------------
+# Tooling Caches & Temp Files
+# ------------------------------------------
+.cache/
+.eslintcache
+.prettiercache
+.stylelintcache
+.temp/
+.tmp/
+*.tmp
 
-### IDEs
-.vscode/
+# ------------------------------------------
+# IDE & Text Editor Files
+# ------------------------------------------
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# JetBrains (WebStorm, IntelliJ, etc.)
 .idea/
 
-### Debug and local
-/.cache/
-/.tmp/
-/.parcel-cache/
+# Editors & Visual Studio
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
 
-### Prisma
-/node_modules/.prisma/
-*.db
+# AI Assistant Caches
+.claude/
 
-### Misc
-yarn.lock
-.expo/*-secret
+# ------------------------------------------
+# Operating System Files
+# ------------------------------------------
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
